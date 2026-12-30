@@ -1,3 +1,4 @@
+<img width="1344" height="756" alt="photo_2026-12-29_14-54-01" src="https://github.com/user-attachments/assets/27774ab9-ae8b-4479-8f0c-8fa3914479f1" />
 # SysiOS6
 
 <p align="center">
