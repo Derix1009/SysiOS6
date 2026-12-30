@@ -1,0 +1,12 @@
+.theos/
+packages/
+obj/
+*.deb
+.DS_Store
+layout/Library/Application Support/SysiOS6/Icons/
+layout/Library/Application Support/SysiOS6/Sounds/
+layout/Library/Application Support/SysiOS6/Wallpaper/
+layout/Library/Application Support/SysiOS6/Icon SysiOS6/
+layout/Library/Application Support/SysiOS6/icon_map.plist
+layout/Library/Application Support/SysiOS6/sound_map.plist
+SysiOS6Prefs/Resources/icon*.png

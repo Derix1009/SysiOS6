@@ -1,0 +1,9 @@
+Package: com.derix.sysios6
+Name: SysiOS6
+Version: 1.1.0
+Architecture: iphoneos-arm
+Description: Skeuomorphic iOS 6 launcher and system UI overhaul for iOS 7-13
+Maintainer: Derix
+Author: Derix
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader, firmware (>= 7.0), firmware (<< 14.0)

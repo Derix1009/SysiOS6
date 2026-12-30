@@ -1,0 +1,56 @@
+#!/bin/sh
+set +e
+
+if [ "$1" = "configure" ]; then
+    SRC="/Library/Application Support/SysiOS6/Sounds"
+    DST="/System/Library/Audio/UISounds"
+    BAK="/Library/Application Support/SysiOS6/SoundBackup"
+
+    find_sound() {
+        find "$SRC" -type f -iname "$1" 2>/dev/null | head -n 1
+    }
+
+    swap_sound() {
+        src_file="$1"
+        rel_dst="$2"
+        [ -z "$src_file" ] && return
+        [ ! -f "$src_file" ] && return
+        dst_file="$DST/$rel_dst"
+        bak_file="$BAK/$rel_dst"
+        if [ -f "$dst_file" ] && [ ! -f "$bak_file" ]; then
+            mkdir -p "$(dirname "$bak_file")"
+            cp -p "$dst_file" "$bak_file"
+        fi
+        mkdir -p "$(dirname "$dst_file")"
+        cp -f "$src_file" "$dst_file"
+        chmod 644 "$dst_file"
+    }
+
+    TOCK=$(find_sound "Tock.caf")
+    [ -z "$TOCK" ] && TOCK=$(find_sound "key_press_click.caf")
+    KDEL=$(find_sound "key_press_delete.caf")
+    [ -z "$KDEL" ] && KDEL="$TOCK"
+    KMOD=$(find_sound "key_press_modifier.caf")
+    [ -z "$KMOD" ] && KMOD="$TOCK"
+
+    swap_sound "$TOCK" "Tock.caf"
+    swap_sound "$TOCK" "key_press_click.caf"
+    swap_sound "$KDEL" "key_press_delete.caf"
+    swap_sound "$KMOD" "key_press_modifier.caf"
+
+    LOCK=$(find_sound "lock.caf")
+    UNLOCK=$(find_sound "unlock.caf")
+    swap_sound "$LOCK" "lock.caf"
+    swap_sound "$UNLOCK" "unlock.caf"
+
+    NOTIF=$(find_sound "sms-received1.caf")
+    [ -z "$NOTIF" ] && NOTIF=$(find_sound "Tri-Tone.caf")
+    [ -z "$NOTIF" ] && NOTIF=$(find_sound "ReceivedMessage.caf")
+    swap_sound "$NOTIF" "sms-received1.caf"
+    swap_sound "$NOTIF" "Modern/sms_alert_note.caf"
+
+    killall -9 mediaserverd MobileSafari Notes MobileSMS SiriViewService Preferences 2>/dev/null || true
+    (sleep 1; if [ -x /usr/bin/sbreload ]; then /usr/bin/sbreload; else killall -9 SpringBoard; fi) >/dev/null 2>&1 &
+fi
+
+exit 0

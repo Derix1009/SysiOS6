@@ -1,0 +1,13 @@
+#!/bin/sh
+set +e
+
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+    DST="/System/Library/Audio/UISounds"
+    BAK="/Library/Application Support/SysiOS6/SoundBackup"
+    if [ -d "$BAK" ]; then
+        cp -rf "$BAK"/* "$DST"/ 2>/dev/null || true
+        rm -rf "$BAK"
+        killall -9 mediaserverd 2>/dev/null || true
+    fi
+fi
+exit 0
